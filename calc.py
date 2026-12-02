@@ -13,7 +13,10 @@ def median(values: list[float]) -> float:
     if not values:
         raise ValueError("median() requires at least one value")
     ordered = sorted(values)
-    return ordered[len(ordered) // 2]
+    n = len(ordered)
+    if n % 2 == 1:
+        return ordered[n // 2]
+    return (ordered[n // 2 - 1] + ordered[n // 2]) / 2
 
 
 def value_range(values: list[float]) -> float:
